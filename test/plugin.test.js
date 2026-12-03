@@ -5,16 +5,17 @@ import { buildOathbreakerProvider } from "../models.js";
 
 const DEFAULT_MODEL = "oathbreaker/oathbreaker-glm-5.3";
 
-// Published limits and USD prices per million tokens, checked 2026-11-21 at
-// https://oathbreaker.ai/pricing and the model pages. DeepSeek and Kimi admit
-// requests by a 131,072-unit byte budget, so their context is a conservative
-// 32,768-token estimate.
+// Published limits and USD prices per million tokens, checked 2026-12-03 at
+// https://oathbreaker.ai/api/config and GET https://oathbreaker.ai/v1/models.
+// The context is each model's context_length there: the whole window on GLM,
+// and half the admission budget on DeepSeek and Kimi, whose input is admitted
+// by an estimate that can run ahead of OpenClaw's own token count.
 const EXPECTED = {
   "oathbreaker-glm-5.3": { contextWindow: 131072, maxTokens: 32768, cost: [3, 4, 0.3] },
   "oathbreaker-glm-5.3-flash": { contextWindow: 131072, maxTokens: 32768, cost: [0.4, 1.2, 0.05] },
-  "oathbreaker-deepseek-v4.1-flash": { contextWindow: 32768, maxTokens: 32768, cost: [0.4, 1.2, 0.05] },
-  "oathbreaker-deepseek-v4.1-flash-fast": { contextWindow: 32768, maxTokens: 32768, cost: [0.5, 1.5, 0.05] },
-  "oathbreaker-kimi-k3.1-pro": { contextWindow: 32768, maxTokens: 24576, cost: [4.5, 9, 0.45] },
+  "oathbreaker-deepseek-v4.1-flash": { contextWindow: 65536, maxTokens: 32768, cost: [0.4, 1.2, 0.05] },
+  "oathbreaker-deepseek-v4.1-flash-fast": { contextWindow: 65536, maxTokens: 32768, cost: [0.5, 1.5, 0.05] },
+  "oathbreaker-kimi-k3.1-pro": { contextWindow: 524288, maxTokens: 24576, cost: [4.5, 9, 0.45] },
 };
 
 // The only top-level fields Oathbreaker's Chat Completions route accepts. Any
@@ -125,8 +126,8 @@ describe("Chat Completions payloads", () => {
         );
         for (const key of Object.keys(payload)) expect(ACCEPTED_FIELDS.has(key), `unexpected field ${key}`).toBe(true);
         expect(payload.reasoning_effort).toBe(effort);
-        // Never above the model's output cap. On the 32,768-token DeepSeek
-        // rows OpenClaw also trims it so input plus output fit the context.
+        // Never above the model's output cap. OpenClaw also trims it so input
+        // plus output fit the context.
         expect(payload.max_tokens).toBeGreaterThan(0);
         expect(payload.max_tokens).toBeLessThanOrEqual(model.maxTokens);
         if (model.contextWindow > model.maxTokens) expect(payload.max_tokens).toBe(model.maxTokens);

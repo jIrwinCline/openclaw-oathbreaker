@@ -147,7 +147,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 32768,
+            "contextWindow": 65536,
             "maxTokens": 32768,
             "cost": {
               "input": 0.4,
@@ -194,7 +194,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 32768,
+            "contextWindow": 65536,
             "maxTokens": 32768,
             "cost": {
               "input": 0.5,
@@ -241,7 +241,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 32768,
+            "contextWindow": 524288,
             "maxTokens": 24576,
             "cost": {
               "input": 4.5,
