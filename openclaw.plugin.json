@@ -288,8 +288,8 @@
             "input": [
               "text"
             ],
-            "contextWindow": 65536,
-            "maxTokens": 24576,
+            "contextWindow": 32768,
+            "maxTokens": 8192,
             "cost": {
               "input": 0.16,
               "output": 0.48,
