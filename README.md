@@ -1,6 +1,6 @@
 # Oathbreaker provider for OpenClaw
 
-Use [Oathbreaker](https://oathbreaker.ai) models in [OpenClaw](https://openclaw.ai). Oathbreaker serves abliterated GLM-5.3, DeepSeek V4.1 Flash and Kimi K3.1 Pro through an OpenAI-compatible Chat Completions API with prepaid credit.
+Use [Oathbreaker](https://oathbreaker.ai) models in [OpenClaw](https://openclaw.ai). Oathbreaker serves abliterated GLM-5.3, DeepSeek V4.1 Flash, Kimi K3.1 Pro and Qwen4-35B-A3B through an OpenAI-compatible Chat Completions API with prepaid credit.
 
 Step-by-step guide with model picks and fixes: [Use abliterated models in OpenClaw](https://oathbreaker.ai/agents/openclaw).
 
@@ -37,7 +37,7 @@ openclaw models list --provider oathbreaker
 
 ## Models
 
-USD per million tokens, checked December 3, 2026 against [oathbreaker.ai/pricing](https://oathbreaker.ai/pricing) and the live model list at `https://oathbreaker.ai/v1/models`.
+USD per million tokens, checked December 5, 2026 against [oathbreaker.ai/pricing](https://oathbreaker.ai/pricing) and the live model list at `https://oathbreaker.ai/v1/models`.
 
 | Model ref | Context in OpenClaw | Max output | Input | Cached input | Output |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -46,10 +46,11 @@ USD per million tokens, checked December 3, 2026 against [oathbreaker.ai/pricing
 | `oathbreaker/oathbreaker-deepseek-v4.1-flash` | 65,536 | 32,768 | $0.40 | $0.05 | $1.20 |
 | `oathbreaker/oathbreaker-deepseek-v4.1-flash-fast` | 65,536 | 32,768 | $0.50 | $0.05 | $1.50 |
 | `oathbreaker/oathbreaker-kimi-k3.1-pro` | 524,288 | 24,576 | $4.50 | $0.45 | $9.00 |
+| `oathbreaker/oathbreaker-qwen4-35b-a3b` | 65,536 | 24,576 | $0.16 | $0.02 | $0.48 |
 
 DeepSeek Fast is the same model as DeepSeek V4.1 Flash on a faster route. Members of Oathbreaker get lower rates on every model except Kimi K3.1 Pro; OpenClaw shows the standard rates.
 
-Oathbreaker admits DeepSeek and Kimi requests by an estimate of their input tokens plus safety headroom and the requested output, within a budget of 131,072 tokens for DeepSeek and 1,048,576 for Kimi. The estimate can run ahead of OpenClaw's own count, so the plugin gives those models half the budget, the `context_length` that `GET /v1/models` reports: 65,536 tokens for DeepSeek and 524,288 for Kimi. OpenClaw lowers `max_tokens` so input and output fit inside it, and compacts the history when the context fills.
+Oathbreaker admits DeepSeek and Kimi requests by an estimate of their input tokens plus safety headroom and the requested output, within a budget of 131,072 tokens for DeepSeek and 1,048,576 for Kimi. The estimate can run ahead of OpenClaw's own count, so the plugin gives those models half the budget, the `context_length` that `GET /v1/models` reports: 65,536 tokens for DeepSeek and 524,288 for Kimi. Qwen4-35B-A3B is admitted by a byte count (UTF-8 input bytes, message framing and the requested output) within 131,072 units, and the plugin gives it 65,536 tokens, its `context_length` there too. OpenClaw lowers `max_tokens` so input and output fit inside it, and compacts the history when the context fills.
 
 ## Thinking
 

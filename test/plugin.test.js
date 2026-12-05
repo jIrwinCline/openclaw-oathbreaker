@@ -5,17 +5,19 @@ import { buildOathbreakerProvider } from "../models.js";
 
 const DEFAULT_MODEL = "oathbreaker/oathbreaker-glm-5.3";
 
-// Published limits and USD prices per million tokens, checked 2026-12-03 at
+// Published limits and USD prices per million tokens, checked 2026-12-05 at
 // https://oathbreaker.ai/api/config and GET https://oathbreaker.ai/v1/models.
 // The context is each model's context_length there: the whole window on GLM,
-// and half the admission budget on DeepSeek and Kimi, whose input is admitted
-// by an estimate that can run ahead of OpenClaw's own token count.
+// and half the admission budget on DeepSeek, Kimi and Qwen4, whose input is
+// admitted by an estimate or a byte count that can run ahead of OpenClaw's own
+// token count.
 const EXPECTED = {
   "oathbreaker-glm-5.3": { contextWindow: 131072, maxTokens: 32768, cost: [3, 4, 0.3] },
   "oathbreaker-glm-5.3-flash": { contextWindow: 131072, maxTokens: 32768, cost: [0.4, 1.2, 0.05] },
   "oathbreaker-deepseek-v4.1-flash": { contextWindow: 65536, maxTokens: 32768, cost: [0.4, 1.2, 0.05] },
   "oathbreaker-deepseek-v4.1-flash-fast": { contextWindow: 65536, maxTokens: 32768, cost: [0.5, 1.5, 0.05] },
   "oathbreaker-kimi-k3.1-pro": { contextWindow: 524288, maxTokens: 24576, cost: [4.5, 9, 0.45] },
+  "oathbreaker-qwen4-35b-a3b": { contextWindow: 65536, maxTokens: 24576, cost: [0.16, 0.48, 0.02] },
 };
 
 // The only top-level fields Oathbreaker's Chat Completions route accepts. Any
