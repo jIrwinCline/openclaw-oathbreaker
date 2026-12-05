@@ -147,7 +147,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 32768,
+            "contextWindow": 65536,
             "maxTokens": 32768,
             "cost": {
               "input": 0.4,
@@ -194,7 +194,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 32768,
+            "contextWindow": 65536,
             "maxTokens": 32768,
             "cost": {
               "input": 0.5,
@@ -241,12 +241,59 @@
             "input": [
               "text"
             ],
-            "contextWindow": 32768,
+            "contextWindow": 524288,
             "maxTokens": 24576,
             "cost": {
               "input": 4.5,
               "output": 9,
               "cacheRead": 0.45,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsStore": false,
+              "supportsPromptCacheKey": false,
+              "supportsUsageInStreaming": true,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsReasoningEffort": true,
+              "maxTokensField": "max_tokens",
+              "thinkingFormat": "openai",
+              "supportedReasoningEfforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "reasoningEffortMap": {
+                "off": "low",
+                "minimal": "low",
+                "low": "low",
+                "medium": "low",
+                "high": "high",
+                "xhigh": "high",
+                "max": "max"
+              },
+              "defaultThinkingLevel": "low",
+              "thinkingLevels": [
+                "low",
+                "high",
+                "max"
+              ],
+              "supportsLongCacheRetention": false
+            }
+          },
+          {
+            "id": "oathbreaker-qwen4-35b-a3b",
+            "name": "Qwen4-35B-A3B Abliterated",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 32768,
+            "maxTokens": 8192,
+            "cost": {
+              "input": 0.16,
+              "output": 0.48,
+              "cacheRead": 0.02,
               "cacheWrite": 0
             },
             "compat": {
