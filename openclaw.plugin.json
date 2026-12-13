@@ -4,7 +4,7 @@
     "models"
   ],
   "name": "Oathbreaker",
-  "description": "OpenClaw provider plugin for Oathbreaker's abliterated GLM, DeepSeek and Kimi models.",
+  "description": "OpenClaw provider plugin for Oathbreaker's abliterated GLM, DeepSeek, Kimi and Qwen models.",
   "activation": {
     "onStartup": false
   },
@@ -29,10 +29,10 @@
       "choiceId": "oathbreaker-api-key",
       "appGuidedSecret": true,
       "choiceLabel": "Oathbreaker API key",
-      "choiceHint": "OpenAI-compatible abliterated GLM, DeepSeek and Kimi models",
+      "choiceHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi and Qwen models",
       "groupId": "oathbreaker",
       "groupLabel": "Oathbreaker",
-      "groupHint": "OpenAI-compatible abliterated GLM, DeepSeek and Kimi models",
+      "groupHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi and Qwen models",
       "optionKey": "oathbreakerApiKey",
       "cliFlag": "--oathbreaker-api-key",
       "cliOption": "--oathbreaker-api-key <key>",
@@ -245,7 +245,7 @@
             "maxTokens": 24576,
             "cost": {
               "input": 4.5,
-              "output": 9,
+              "output": 7,
               "cacheRead": 0.45,
               "cacheWrite": 0
             },
