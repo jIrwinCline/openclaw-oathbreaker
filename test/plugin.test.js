@@ -16,7 +16,7 @@ const EXPECTED = {
   "oathbreaker-glm-5.3-flash": { contextWindow: 131072, maxTokens: 32768, cost: [0.4, 1.2, 0.05] },
   "oathbreaker-deepseek-v4.1-flash": { contextWindow: 65536, maxTokens: 32768, cost: [0.4, 1.2, 0.05] },
   "oathbreaker-deepseek-v4.1-flash-fast": { contextWindow: 65536, maxTokens: 32768, cost: [0.5, 1.5, 0.05] },
-  "oathbreaker-kimi-k3.1-pro": { contextWindow: 524288, maxTokens: 24576, cost: [4.5, 9, 0.45] },
+  "oathbreaker-kimi-k3.1-pro": { contextWindow: 524288, maxTokens: 24576, cost: [4.5, 7, 0.45] },
   "oathbreaker-qwen4-35b-a3b": { contextWindow: 65536, maxTokens: 24576, cost: [0.16, 0.48, 0.02] },
 };
 
