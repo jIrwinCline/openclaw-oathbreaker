@@ -147,7 +147,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 65536,
+            "contextWindow": 262144,
             "maxTokens": 32768,
             "cost": {
               "input": 0.4,
@@ -199,6 +199,53 @@
             "cost": {
               "input": 0.5,
               "output": 1.5,
+              "cacheRead": 0.05,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsStore": false,
+              "supportsPromptCacheKey": false,
+              "supportsUsageInStreaming": true,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsReasoningEffort": true,
+              "maxTokensField": "max_tokens",
+              "thinkingFormat": "openai",
+              "supportedReasoningEfforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "reasoningEffortMap": {
+                "off": "low",
+                "minimal": "low",
+                "low": "low",
+                "medium": "low",
+                "high": "high",
+                "xhigh": "high",
+                "max": "max"
+              },
+              "defaultThinkingLevel": "low",
+              "thinkingLevels": [
+                "low",
+                "high",
+                "max"
+              ],
+              "supportsLongCacheRetention": false
+            }
+          },
+          {
+            "id": "oathbreaker-deepseek-v4.1-flash-1214",
+            "name": "DeepSeek V4.1 Flash 1214 Abliterated",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "cost": {
+              "input": 0.4,
+              "output": 1.2,
               "cacheRead": 0.05,
               "cacheWrite": 0
             },
