@@ -43,15 +43,15 @@ USD per million tokens, checked December 14, 2026 against [oathbreaker.ai/pricin
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `oathbreaker/oathbreaker-glm-5.3` | 131,072 | 32,768 | $3.00 | $0.30 | $4.00 |
 | `oathbreaker/oathbreaker-glm-5.3-flash` | 131,072 | 32,768 | $0.40 | $0.05 | $1.20 |
-| `oathbreaker/oathbreaker-deepseek-v4.1-flash` | 65,536 | 32,768 | $0.40 | $0.05 | $1.20 |
+| `oathbreaker/oathbreaker-deepseek-v4.1-flash` | 262,144 | 32,768 | $0.40 | $0.05 | $1.20 |
 | `oathbreaker/oathbreaker-deepseek-v4.1-flash-fast` | 65,536 | 32,768 | $0.50 | $0.05 | $1.50 |
-| `oathbreaker/oathbreaker-deepseek-v4.1-flash-1214` | 65,536 | 32,768 | $0.40 | $0.05 | $1.20 |
+| `oathbreaker/oathbreaker-deepseek-v4.1-flash-1214` | 262,144 | 32,768 | $0.40 | $0.05 | $1.20 |
 | `oathbreaker/oathbreaker-kimi-k3.1-pro` | 524,288 | 24,576 | $4.50 | $0.45 | $7.00 |
 | `oathbreaker/oathbreaker-qwen4-35b-a3b` | 65,536 | 24,576 | $0.16 | $0.02 | $0.48 |
 
 `oathbreaker-deepseek-v4.1-flash-1214` is pinned to DeepSeek's December 14, 2026 V4.1 Flash 1214 checkpoint (no failover to 1017); DeepSeek Fast remains on 1017 on a faster route. Members of Oathbreaker get 25% lower rates on every model; OpenClaw shows the standard rates.
 
-Oathbreaker admits DeepSeek, Kimi and Qwen4-35B-A3B requests by an estimate of their input tokens plus safety headroom and the requested output, within a budget of 131,072 tokens for DeepSeek and Qwen4 and 1,048,576 for Kimi. The estimate can run ahead of OpenClaw's own count, so the plugin gives those models half the budget, the `context_length` that `GET /v1/models` reports: 65,536 tokens for DeepSeek and Qwen4 and 524,288 for Kimi. OpenClaw lowers `max_tokens` so input and output fit inside it, and compacts the history when the context fills.
+Oathbreaker admits DeepSeek, Kimi and Qwen4-35B-A3B requests by an estimate of their input tokens plus safety headroom and the requested output, within a budget of 524,288 tokens for DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1214, 131,072 tokens for DeepSeek Fast and Qwen4, and 1,048,576 for Kimi. The estimate can run ahead of OpenClaw's own count, so the plugin gives those models half the budget, the `context_length` that `GET /v1/models` reports: 262,144 tokens for DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1214, 65,536 for DeepSeek Fast and Qwen4, and 524,288 for Kimi. OpenClaw lowers `max_tokens` so input and output fit inside it, and compacts the history when the context fills.
 
 ## Thinking
 
