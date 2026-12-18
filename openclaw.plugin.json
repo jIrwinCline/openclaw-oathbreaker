@@ -53,7 +53,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 131072,
+            "contextWindow": 1048576,
             "maxTokens": 32768,
             "cost": {
               "input": 3,
@@ -100,7 +100,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 131072,
+            "contextWindow": 1048576,
             "maxTokens": 32768,
             "cost": {
               "input": 0.4,
@@ -147,7 +147,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 262144,
+            "contextWindow": 524288,
             "maxTokens": 32768,
             "cost": {
               "input": 0.4,
@@ -194,7 +194,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 65536,
+            "contextWindow": 524288,
             "maxTokens": 32768,
             "cost": {
               "input": 0.5,
@@ -241,7 +241,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 262144,
+            "contextWindow": 524288,
             "maxTokens": 32768,
             "cost": {
               "input": 0.4,
@@ -335,7 +335,7 @@
             "input": [
               "text"
             ],
-            "contextWindow": 65536,
+            "contextWindow": 524288,
             "maxTokens": 24576,
             "cost": {
               "input": 0.16,
