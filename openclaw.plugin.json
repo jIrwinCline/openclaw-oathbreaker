@@ -98,7 +98,8 @@
             "name": "GLM-5.3 Flash Abliterated",
             "reasoning": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "contextWindow": 1048576,
             "maxTokens": 32768,
@@ -145,7 +146,8 @@
             "name": "DeepSeek V4.1 Flash Abliterated",
             "reasoning": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "contextWindow": 524288,
             "maxTokens": 32768,
@@ -192,7 +194,8 @@
             "name": "DeepSeek V4.1 Flash Fast Abliterated",
             "reasoning": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "contextWindow": 524288,
             "maxTokens": 32768,
@@ -239,7 +242,8 @@
             "name": "DeepSeek V4.1 Flash 1214 Abliterated",
             "reasoning": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "contextWindow": 524288,
             "maxTokens": 32768,
@@ -286,7 +290,8 @@
             "name": "Kimi K3.1 Pro Abliterated",
             "reasoning": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "contextWindow": 524288,
             "maxTokens": 24576,
@@ -333,7 +338,8 @@
             "name": "Qwen4-35B-A3B Abliterated",
             "reasoning": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "contextWindow": 524288,
             "maxTokens": 24576,

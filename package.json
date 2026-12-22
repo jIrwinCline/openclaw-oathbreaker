@@ -1,6 +1,6 @@
 {
   "name": "openclaw-oathbreaker",
-  "version": "2026.12.17",
+  "version": "2026.12.21",
   "description": "OpenClaw provider plugin for Oathbreaker's abliterated GLM, DeepSeek, Kimi and Qwen models.",
   "license": "MIT",
   "type": "module",
