@@ -90,7 +90,7 @@ describe("catalog", () => {
     const model = provider.models.find((entry) => entry.id === id);
     expect(model).toBeDefined();
     expect(model.reasoning).toBe(true);
-    expect(model.input).toEqual(["text"]);
+    expect(model.input).toEqual(id === "oathbreaker-glm-5.3" ? ["text"] : ["text", "image"]);
     expect(model.contextWindow).toBe(expected.contextWindow);
     expect(model.maxTokens).toBe(expected.maxTokens);
     const [input, output, cacheRead] = expected.cost;

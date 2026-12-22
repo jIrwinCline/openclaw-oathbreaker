@@ -37,7 +37,7 @@ openclaw models list --provider oathbreaker
 
 ## Models
 
-USD per million tokens, checked December 14, 2026 against [oathbreaker.ai/pricing](https://oathbreaker.ai/pricing) and the live model list at `https://oathbreaker.ai/v1/models`.
+USD per million tokens, checked December 21, 2026 against [oathbreaker.ai/pricing](https://oathbreaker.ai/pricing) and the live model list at `https://oathbreaker.ai/v1/models`.
 
 | Model ref | Context in OpenClaw | Max output | Input | Cached input | Output |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -59,7 +59,7 @@ Every model reasons, and reasoning cannot be turned off. The plugin offers `low`
 
 ## Tools and limits
 
-Chat Completions tools, `tool_choice` and streamed tool calls work on all seven models. Oathbreaker accepts up to 128 tools per request and no strict tool schemas, so the plugin never sends `strict: true`. It also leaves out fields the API rejects, such as `store` and `prompt_cache_key`. Input is text only.
+Chat Completions tools, `tool_choice` and streamed tool calls work on all seven models. Oathbreaker accepts up to 128 tools per request and no strict tool schemas, so the plugin never sends `strict: true`. It also leaves out fields the API rejects, such as `store` and `prompt_cache_key`. All models except `oathbreaker-glm-5.3` accept inline base64 data-URL image input (PNG, JPEG, WebP, or GIF, up to 64 images and 4 MiB of base64 data per request; remote image URLs are refused); `oathbreaker-glm-5.3` is text-only.
 
 ## Troubleshooting
 
