@@ -7,10 +7,10 @@ Step-by-step guide with model picks and fixes: [Use abliterated models in OpenCl
 ## Install
 
 ```bash
-openclaw plugins install openclaw-oathbreaker
+openclaw plugins install clawhub:@jirwincline/openclaw-oathbreaker
 ```
 
-If ClawHub does not list the package yet, install it from npm:
+Or install it from npm:
 
 ```bash
 openclaw plugins install npm:openclaw-oathbreaker
