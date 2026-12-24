@@ -1,6 +1,6 @@
 # Oathbreaker provider for OpenClaw
 
-Use [Oathbreaker](https://oathbreaker.ai) models in [OpenClaw](https://openclaw.ai). Oathbreaker serves abliterated GLM-5.3, DeepSeek V4.1 Flash, Kimi K3.1 Pro and Qwen4-35B-A3B through an OpenAI-compatible Chat Completions API with prepaid credit.
+Use [Oathbreaker](https://oathbreaker.ai) models in [OpenClaw](https://openclaw.ai). Oathbreaker serves abliterated GLM-5.4, GLM-5.3, DeepSeek V4.1 Flash, Kimi K3.1 Pro and Qwen4-35B-A3B through an OpenAI-compatible Chat Completions API with prepaid credit.
 
 Step-by-step guide with model picks and fixes: [Use abliterated models in OpenClaw](https://oathbreaker.ai/agents/openclaw).
 
@@ -37,17 +37,20 @@ openclaw models list --provider oathbreaker
 
 ## Models
 
-USD per million tokens, checked December 21, 2026 against [oathbreaker.ai/pricing](https://oathbreaker.ai/pricing) and the live model list at `https://oathbreaker.ai/v1/models`.
+USD per million tokens, checked December 24, 2026 against [oathbreaker.ai/pricing](https://oathbreaker.ai/pricing) and the live model list at `https://oathbreaker.ai/v1/models`.
 
 | Model ref | Context in OpenClaw | Max output | Input | Cached input | Output |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `oathbreaker/oathbreaker-glm-5.3` | 1,048,576 | 32,768 | $3.00 | $0.30 | $4.00 |
+| `oathbreaker/oathbreaker-glm-5.4` | 1,048,576 | 32,768 | $3.00 | $0.30 | $4.00 |
 | `oathbreaker/oathbreaker-glm-5.3-flash` | 1,048,576 | 32,768 | $0.40 | $0.05 | $1.20 |
 | `oathbreaker/oathbreaker-deepseek-v4.1-flash` | 524,288 | 32,768 | $0.40 | $0.05 | $1.20 |
 | `oathbreaker/oathbreaker-deepseek-v4.1-flash-fast` | 524,288 | 32,768 | $0.50 | $0.05 | $1.50 |
 | `oathbreaker/oathbreaker-deepseek-v4.1-flash-1214` | 524,288 | 32,768 | $0.40 | $0.05 | $1.20 |
 | `oathbreaker/oathbreaker-kimi-k3.1-pro` | 524,288 | 24,576 | $4.50 | $0.45 | $7.00 |
 | `oathbreaker/oathbreaker-qwen4-35b-a3b` | 524,288 | 24,576 | $0.16 | $0.02 | $0.48 |
+
+GLM-5.4 is Z.ai's newest GLM, built for long coding and agent tasks, at the same price as GLM-5.3. Switch to it with `openclaw models set oathbreaker/oathbreaker-glm-5.4`.
 
 `oathbreaker-deepseek-v4.1-flash-1214` is pinned to DeepSeek's December 14, 2026 V4.1 Flash 1214 checkpoint (no failover to 1017); DeepSeek Fast remains on 1017 on a faster route. Members of Oathbreaker get 25% lower rates on every model; OpenClaw shows the standard rates.
 
@@ -59,7 +62,7 @@ Every model reasons, and reasoning cannot be turned off. The plugin offers `low`
 
 ## Tools and limits
 
-Chat Completions tools, `tool_choice` and streamed tool calls work on all seven models. Oathbreaker accepts up to 128 tools per request and no strict tool schemas, so the plugin never sends `strict: true`. It also leaves out fields the API rejects, such as `store` and `prompt_cache_key`. All models except `oathbreaker-glm-5.3` accept inline base64 data-URL image input (PNG, JPEG, WebP, or GIF, up to 64 images and 4 MiB of base64 data per request; remote image URLs are refused); `oathbreaker-glm-5.3` is text-only.
+Chat Completions tools, `tool_choice` and streamed tool calls work on all eight models. Oathbreaker accepts up to 128 tools per request and no strict tool schemas, so the plugin never sends `strict: true`. It also leaves out fields the API rejects, such as `store` and `prompt_cache_key`. All models except `oathbreaker-glm-5.3` accept inline base64 data-URL image input (PNG, JPEG, WebP, or GIF, up to 64 images and 4 MiB of base64 data per request; remote image URLs are refused); `oathbreaker-glm-5.3` is text-only.
 
 ## Troubleshooting
 
