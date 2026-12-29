@@ -4,7 +4,7 @@
     "models"
   ],
   "name": "Oathbreaker",
-  "description": "OpenClaw provider plugin for Oathbreaker's abliterated GLM, DeepSeek, Kimi and Qwen models.",
+  "description": "OpenClaw provider plugin for Oathbreaker's abliterated GLM, DeepSeek, Kimi, Qwen and Hy models.",
   "activation": {
     "onStartup": false
   },
@@ -29,10 +29,10 @@
       "choiceId": "oathbreaker-api-key",
       "appGuidedSecret": true,
       "choiceLabel": "Oathbreaker API key",
-      "choiceHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi and Qwen models",
+      "choiceHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi, Qwen and Hy models",
       "groupId": "oathbreaker",
       "groupLabel": "Oathbreaker",
-      "groupHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi and Qwen models",
+      "groupHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi, Qwen and Hy models",
       "optionKey": "oathbreakerApiKey",
       "cliFlag": "--oathbreaker-api-key",
       "cliOption": "--oathbreaker-api-key <key>",
@@ -391,6 +391,53 @@
             ],
             "contextWindow": 524288,
             "maxTokens": 24576,
+            "cost": {
+              "input": 0.16,
+              "output": 0.48,
+              "cacheRead": 0.02,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsStore": false,
+              "supportsPromptCacheKey": false,
+              "supportsUsageInStreaming": true,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsReasoningEffort": true,
+              "maxTokensField": "max_tokens",
+              "thinkingFormat": "openai",
+              "supportedReasoningEfforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "reasoningEffortMap": {
+                "off": "low",
+                "minimal": "low",
+                "low": "low",
+                "medium": "low",
+                "high": "high",
+                "xhigh": "high",
+                "max": "max"
+              },
+              "defaultThinkingLevel": "low",
+              "thinkingLevels": [
+                "low",
+                "high",
+                "max"
+              ],
+              "supportsLongCacheRetention": false
+            }
+          },
+          {
+            "id": "oathbreaker-hy4.1-flash",
+            "name": "Hy4.1 Flash Abliterated",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 356882,
+            "maxTokens": 32768,
             "cost": {
               "input": 0.16,
               "output": 0.48,

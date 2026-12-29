@@ -5,10 +5,10 @@ import { buildOathbreakerProvider } from "../models.js";
 
 const DEFAULT_MODEL = "oathbreaker/oathbreaker-glm-5.3";
 
-// Published limits and USD prices per million tokens, checked 2026-12-24 at
+// Published limits and USD prices per million tokens, checked 2026-12-29 at
 // https://oathbreaker.ai/api/config and GET https://oathbreaker.ai/v1/models.
 // The context is each model's context_length there: the whole window on GLM,
-// and half the admission budget on DeepSeek, Kimi and Qwen4, whose input is
+// and half the admission budget on Kimi, Qwen4 and Hy4.1 Flash, whose input is
 // admitted by an estimate of input tokens that can run ahead of OpenClaw's own
 // token count.
 const EXPECTED = {
@@ -20,7 +20,11 @@ const EXPECTED = {
   "oathbreaker-deepseek-v4.1-flash-1214": { contextWindow: 1048576, maxTokens: 32768, cost: [0.4, 1.2, 0.05] },
   "oathbreaker-kimi-k3.1-pro": { contextWindow: 524288, maxTokens: 24576, cost: [4.5, 7, 0.45] },
   "oathbreaker-qwen4-35b-a3b": { contextWindow: 524288, maxTokens: 24576, cost: [0.16, 0.48, 0.02] },
+  "oathbreaker-hy4.1-flash": { contextWindow: 356882, maxTokens: 32768, cost: [0.16, 0.48, 0.02] },
 };
+
+// These read text only; every other model also reads images.
+const TEXT_ONLY = new Set(["oathbreaker-glm-5.3", "oathbreaker-hy4.1-flash"]);
 
 // The only top-level fields Oathbreaker's Chat Completions route accepts. Any
 // other field (store, prompt_cache_key, user, metadata, ...) is a 400.
@@ -76,7 +80,7 @@ describe("registration", () => {
     expect(config.agents.defaults.models[DEFAULT_MODEL].alias).toBe("GLM-5.3 Abliterated");
   });
 
-  it("publishes all eight models in the static catalog without credentials", async () => {
+  it("publishes all nine models in the static catalog without credentials", async () => {
     const provider = registerProvider();
     const catalog = await provider.staticCatalog.run({});
     expect(catalog.provider.baseUrl).toBe("https://oathbreaker.ai/v1");
@@ -91,7 +95,7 @@ describe("catalog", () => {
     const model = provider.models.find((entry) => entry.id === id);
     expect(model).toBeDefined();
     expect(model.reasoning).toBe(true);
-    expect(model.input).toEqual(id === "oathbreaker-glm-5.3" ? ["text"] : ["text", "image"]);
+    expect(model.input).toEqual(TEXT_ONLY.has(id) ? ["text"] : ["text", "image"]);
     expect(model.contextWindow).toBe(expected.contextWindow);
     expect(model.maxTokens).toBe(expected.maxTokens);
     const [input, output, cacheRead] = expected.cost;
