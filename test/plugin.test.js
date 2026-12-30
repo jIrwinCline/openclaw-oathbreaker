@@ -5,10 +5,10 @@ import { buildOathbreakerProvider } from "../models.js";
 
 const DEFAULT_MODEL = "oathbreaker/oathbreaker-glm-5.3";
 
-// Published limits and USD prices per million tokens, checked 2026-12-29 at
+// Published limits and USD prices per million tokens, checked 2026-12-30 at
 // https://oathbreaker.ai/api/config and GET https://oathbreaker.ai/v1/models.
 // The context is each model's context_length there: the whole window on GLM,
-// and half the admission budget on Kimi, Qwen4 and Hy4.1 Flash, whose input is
+// and half the admission budget on Kimi, Qwen4, Hy4.1 Flash and Muse Glimmer 1.5, whose input is
 // admitted by an estimate of input tokens that can run ahead of OpenClaw's own
 // token count.
 const EXPECTED = {
@@ -21,6 +21,7 @@ const EXPECTED = {
   "oathbreaker-kimi-k3.1-pro": { contextWindow: 524288, maxTokens: 24576, cost: [4.5, 7, 0.45] },
   "oathbreaker-qwen4-35b-a3b": { contextWindow: 524288, maxTokens: 24576, cost: [0.16, 0.48, 0.02] },
   "oathbreaker-hy4.1-flash": { contextWindow: 356882, maxTokens: 32768, cost: [0.16, 0.48, 0.02] },
+  "oathbreaker-muse-glimmer-1.5": { contextWindow: 131072, maxTokens: 20480, cost: [0.16, 0.48, 0.02] },
 };
 
 // These read text only; every other model also reads images.
@@ -80,7 +81,7 @@ describe("registration", () => {
     expect(config.agents.defaults.models[DEFAULT_MODEL].alias).toBe("GLM-5.3 Abliterated");
   });
 
-  it("publishes all nine models in the static catalog without credentials", async () => {
+  it("publishes all ten models in the static catalog without credentials", async () => {
     const provider = registerProvider();
     const catalog = await provider.staticCatalog.run({});
     expect(catalog.provider.baseUrl).toBe("https://oathbreaker.ai/v1");

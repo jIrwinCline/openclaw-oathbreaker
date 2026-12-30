@@ -4,7 +4,7 @@
     "models"
   ],
   "name": "Oathbreaker",
-  "description": "OpenClaw provider plugin for Oathbreaker's abliterated GLM, DeepSeek, Kimi, Qwen and Hy models.",
+  "description": "OpenClaw provider plugin for Oathbreaker's abliterated GLM, DeepSeek, Kimi, Qwen, Hy and Muse models.",
   "activation": {
     "onStartup": false
   },
@@ -29,10 +29,10 @@
       "choiceId": "oathbreaker-api-key",
       "appGuidedSecret": true,
       "choiceLabel": "Oathbreaker API key",
-      "choiceHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi, Qwen and Hy models",
+      "choiceHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi, Qwen, Hy and Muse models",
       "groupId": "oathbreaker",
       "groupLabel": "Oathbreaker",
-      "groupHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi, Qwen and Hy models",
+      "groupHint": "OpenAI-compatible abliterated GLM, DeepSeek, Kimi, Qwen, Hy and Muse models",
       "optionKey": "oathbreakerApiKey",
       "cliFlag": "--oathbreaker-api-key",
       "cliOption": "--oathbreaker-api-key <key>",
@@ -438,6 +438,54 @@
             ],
             "contextWindow": 356882,
             "maxTokens": 32768,
+            "cost": {
+              "input": 0.16,
+              "output": 0.48,
+              "cacheRead": 0.02,
+              "cacheWrite": 0
+            },
+            "compat": {
+              "supportsStore": false,
+              "supportsPromptCacheKey": false,
+              "supportsUsageInStreaming": true,
+              "supportsDeveloperRole": false,
+              "supportsStrictMode": false,
+              "supportsReasoningEffort": true,
+              "maxTokensField": "max_tokens",
+              "thinkingFormat": "openai",
+              "supportedReasoningEfforts": [
+                "low",
+                "high",
+                "max"
+              ],
+              "reasoningEffortMap": {
+                "off": "low",
+                "minimal": "low",
+                "low": "low",
+                "medium": "low",
+                "high": "high",
+                "xhigh": "high",
+                "max": "max"
+              },
+              "defaultThinkingLevel": "low",
+              "thinkingLevels": [
+                "low",
+                "high",
+                "max"
+              ],
+              "supportsLongCacheRetention": false
+            }
+          },
+          {
+            "id": "oathbreaker-muse-glimmer-1.5",
+            "name": "Muse Glimmer 1.5 Abliterated",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 20480,
             "cost": {
               "input": 0.16,
               "output": 0.48,
